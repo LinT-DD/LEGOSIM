@@ -1,7 +1,10 @@
+# LEGOSim 1.0
 
-# Installation
+LEGOSim is a chiplet co-simulation framework. 
 
-## Download Repository and Setup Environment
+## Installation
+
+### Download Repository and Setup Environment
 
 **Necessary packages for installation**: zlib1g-dev, libbz2-dev, libboost-dev, libsqlite3-dev, xutils-dev, bison, flex, libgl1-mesa-dev, libglu1-mesa-dev, libboost-all-dev, CMake 3.26.3, scons 4.4.0.
 
@@ -9,7 +12,7 @@
 1. Clone the repository from GitHub.
 
     ```
-    git clone https://github.com/FCAS-LAB/LEGOSIM_MICRO.git
+    git clone https://github.com/LinT-DD/LEGOSIM.git
     ```
 
     Enter the simulator root directory. The following examples assume execution from the simulator root directory.
@@ -95,7 +98,7 @@
 
     zmq_pro requires ZMQ environment. Usually skipped during cmake step.
 
-# Verify Installation
+## Verify Installation
 
 After correct execution of above steps, use benchmark/matmul_test to verify environment setup.
 
@@ -131,7 +134,7 @@ After correct execution of above steps, use benchmark/matmul_test to verify envi
     make clean
     ```
 
-# Packaging and Applying Patches
+## Packaging and Applying Patches
 
 Since sniper and GPGPUSim are introduced as submodules, modifications aren't tracked through normal git workflow. The project provides patch.sh and apply_patch.sh scripts to manage modifications through patches.
 
@@ -155,7 +158,7 @@ apply_patch.sh script applies patches:
 
 Note: Not recommended to directly copy from .changed_files to snipersim and gpgpu-sim folders. Snipersim and gpgpu-sim evolution might modify same files as chiplet simulator. Patches report conflicts, direct copying causes unpredictable errors.
 
-# Adding Test Programs
+## Adding Test Programs
 
 Test programs are added to benchmark path, each with separate folder.
 
@@ -211,7 +214,7 @@ Relative paths in YAML use current path as base. Recommended to use environment 
 - `$BENCHMARK_ROOT`: Test program path, determined by YAML location
 - `$SIMULATOR_ROOT`: Simulator path, set by setup_env.sh
 
-## Running InterChiplet
+### Running InterChiplet
 
 Main simulator program is InterChiplet. Execute in run path:
 
